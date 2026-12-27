@@ -112,3 +112,18 @@ Timing data: `test-results/live-latency.txt`.
 - Browsers other than Chrome
 - Screen readers
 - Independent security testing
+
+## Clinic summary and patient filters, 27 December 2026 (local only)
+
+| Check | Result |
+| --- | --- |
+| API tests, including 6 new ones in `tests/test_stats.py` | 51 of 51 passed on SQLite and on PostgreSQL |
+| Administrator: summary totals before and after archiving one patient | Active 5 to 4, archived 0 to 1, visit notes 5 |
+| Filters: allergies, blood group, both together, no match | Expected rows and empty message shown |
+| Archived list | Shows the archived patient, without a profile link |
+| Clinician | No Archived filter and no recent activity list |
+| 375 px wide screen | No sideways scrolling |
+
+Browser checks were run by script against a temporary local database. None of these have been run on the live site.
+
+After the pull request review (27 December, local): 51 of 51 API tests passed on both databases. A scripted browser check confirmed that old rows clear when a filter changes, the empty message mentions filters, and a late 401 no longer redraws the sign-in form.

@@ -50,6 +50,6 @@ export async function patientFormView(container, { id, go, isCurrent }) {
     field("Gender", "gender", { options: GENDERS, value: patient.gender }),
     field("Phone", "phone", { type: "tel", value: patient.phone, maxlength: 30, autocomplete: "off" }),
     field("Blood group", "blood_group", { options: BLOOD_GROUPS, value: patient.blood_group }),
-    field("Allergies", "allergies", { type: "textarea", value: patient.allergies, maxlength: 500, rows: 2 }),
+    field("Allergies", "allergies", { type: "textarea", value: patient.allergies, maxlength: 500, rows: 2, hint: "Leave blank if there are none." }),
     field("Emergency contact", "emergency_contact", { type: "textarea", value: patient.emergency_contact, maxlength: 200, rows: 2, hint: "Name, relationship and phone number" }))));
 }

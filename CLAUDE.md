@@ -25,7 +25,7 @@ Run both databases before deploying: AWS uses PostgreSQL. Tests drop every table
 ## Rules the code must keep
 
 - The service enforces permissions. Hiding a button in the client is not a control.
-- Only administrators archive patients, create accounts and read the audit trail. There is no public registration.
+- Only administrators archive patients, list archived ones, create accounts and see who did what (audit trail and recent activity). `/stats` gives clinicians counts only. There is no public registration.
 - MRNs are unique, ignoring case and including archived patients. The database constraint decides, not a check beforehand.
 - Visit notes are never edited or deleted. Patients are archived, never deleted.
 - Every patient route that opens or changes one record calls `record()` in the same transaction. List and search are not audited.

@@ -7,7 +7,15 @@ from sqlalchemy.orm import Session
 
 from ..database import utc_now
 from ..models import AuditEvent, Patient, User, VisitNote
-from ..schemas import AuditOut, NoteIn, NoteOut, PatientIn, PatientOut, PatientPage
+from ..schemas import (
+    AuditOut,
+    BloodGroup,
+    NoteIn,
+    NoteOut,
+    PatientIn,
+    PatientOut,
+    PatientPage,
+)
 from ..security import AdminUser, CurrentUser, DbSession
 
 router = APIRouter(prefix="/patients", tags=["patients"])
@@ -40,12 +48,23 @@ def flush_patient(db: Session) -> None:
 @router.get("", response_model=PatientPage)
 def list_patients(
     db: DbSession,
-    _user: CurrentUser,
+    user: CurrentUser,
     q: Annotated[str, Query(max_length=120, pattern=r"^[^\x00]*$")] = "",
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0, le=MAX_INT)] = 0,
+    blood_group: BloodGroup | None = None,
+    has_allergies: bool | None = None,
+    archived: bool = False,
 ):
-    matches = select(Patient).where(Patient.archived_at.is_(None))
+    if archived and user.role != "admin":
+        raise HTTPException(403, "Administrator access required")
+    state = Patient.archived_at.is_not(None) if archived else Patient.archived_at.is_(None)
+    matches = select(Patient).where(state)
+    if blood_group:
+        matches = matches.where(Patient.blood_group == blood_group)
+    if has_allergies is not None:
+        recorded = Patient.allergies
+        matches = matches.where(recorded.is_not(None) if has_allergies else recorded.is_(None))
     if term := q.strip():
         matches = matches.where(
             or_(
