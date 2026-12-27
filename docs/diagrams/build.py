@@ -73,7 +73,7 @@ def marker(name, shape, size=12, ref=11, height=None):
 
 
 def use_case():
-    d = Drawing(900, 760, "Use case diagram")
+    d = Drawing(900, 870, "Use case diagram")
 
     def actor(x, y, name):
         d.add(
@@ -83,7 +83,7 @@ def use_case():
         )
         d.text(x, y + 106, name, weight=700)
 
-    d.rect(300, 20, 570, 720, fill="#fbfcfd")
+    d.rect(300, 20, 570, 830, fill="#fbfcfd")
     d.text(585, 50, "Patient Profile Management System", size=18, weight=700)
 
     def case(y, label, actor_y):
@@ -91,18 +91,23 @@ def use_case():
         d.add(f'<ellipse cx="585" cy="{y}" rx="145" ry="27" fill="{TINT}" stroke="{BRAND}"/>')
         d.text(585, y + 6, label)
 
-    shared = ["Sign in", "Search patients", "View patient and notes", "Create patient",
-              "Edit patient", "Add visit note"]  # fmt: skip
+    shared = ["Sign in", "Search and filter patients", "View patient and notes", "Create patient",
+              "Edit patient", "Add visit note", "View clinic summary"]  # fmt: skip
     for index, label in enumerate(shared):
         case(100 + index * 70, label, 250)
     for index, label in enumerate(
-        ["Archive patient", "Create staff account", "View access history"]
+        [
+            "Archive patient",
+            "Create staff account",
+            "View access history and activity",
+            "List archived patients",
+        ]
     ):
-        case(540 + index * 70, label, 590)
+        case(600 + index * 70, label, 705)
     actor(120, 210, "Clinician")
-    actor(120, 550, "Administrator")
-    d.line([(120, 532), (120, 326)], end="hollow")
-    d.text(134, 430, "inherits all\nclinician actions", anchor="start", size=14, fill=MUTED)
+    actor(120, 665, "Administrator")
+    d.line([(120, 647), (120, 326)], end="hollow")
+    d.text(134, 480, "inherits all\nclinician actions", anchor="start", size=14, fill=MUTED)
     d.save("use-case")
 
 

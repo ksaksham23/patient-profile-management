@@ -23,11 +23,14 @@ export function summaryPanel(user, isCurrent) {
     }
     if (!isCurrent()) return;
     const week = Object.entries(stats.activity_last_7_days);
+    const groups = Object.entries(stats.blood_groups).sort();
     panel.replaceChildren(
       h("dl", { class: "tiles" },
         tile("Active patients", stats.active_patients),
         tile("Archived patients", stats.archived_patients),
         tile("Visit notes", stats.visit_notes)),
+      groups.length ? h("p", { class: "quiet" },
+        `Blood groups: ${groups.map(([group, n]) => `${group} (${n})`).join(", ")}.`) : "",
       h("p", { class: "quiet" }, week.length
         ? `Last 7 days: ${week.map(([action, n]) => `${ACTIONS[action] ?? action} (${n})`).join(", ")}.`
         : "No activity in the last 7 days."),

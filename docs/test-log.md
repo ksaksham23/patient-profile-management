@@ -125,3 +125,5 @@ Timing data: `test-results/live-latency.txt`.
 | 375 px wide screen | No sideways scrolling |
 
 Browser checks were run by script against a temporary local database. None of these have been run on the live site.
+
+After the pull request review (27 December, local): 51 of 51 API tests passed on both databases. A scripted browser check confirmed that old rows clear when a filter changes, the empty message mentions filters, and a late 401 no longer redraws the sign-in form.

@@ -38,7 +38,8 @@ export async function api(method, path, body) {
   const data = await response.json().catch(() => null);
   if (response.ok) return data;
 
-  if (response.status === 401 && token) {
+  // Parallel requests can all get 401. Only the first one ends that session.
+  if (response.status === 401 && token && session.get()?.token === token) {
     session.clear();
     window.dispatchEvent(new CustomEvent("session-expired"));
   }

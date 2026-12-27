@@ -25,6 +25,7 @@ def read_stats(db: DbSession, user: CurrentUser):
         select(AuditEvent.action, func.count())
         .where(AuditEvent.created_at >= utc_now() - timedelta(days=7))
         .group_by(AuditEvent.action)
+        .order_by(AuditEvent.action)
     ).all()
 
     recent = None

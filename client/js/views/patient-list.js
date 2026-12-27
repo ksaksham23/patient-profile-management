@@ -37,6 +37,7 @@ export function patientListView(container, { user, notice, isCurrent }) {
     filters[name] = value;
     offset = 0;
     drawChips();
+    results.replaceChildren(); // old rows must not show under the new selection
     // The chips were redrawn, so put keyboard focus back on the one just used.
     [...chips.querySelectorAll("button")].find((b) => b.textContent === text)?.focus();
     load();
@@ -58,6 +59,8 @@ export function patientListView(container, { user, notice, isCurrent }) {
 
   async function load() {
     const request = ++latest;
+    // A second click on the old pager would move the offset out of range.
+    results.querySelectorAll(".pager button").forEach((b) => { b.disabled = true; });
     if (!results.hasChildNodes()) results.replaceChildren(h("p", { class: "quiet" }, "Loading patients…"));
     try {
       const params = new URLSearchParams({ q: query, limit: PAGE_SIZE, offset });
@@ -77,8 +80,10 @@ export function patientListView(container, { user, notice, isCurrent }) {
   function draw({ items, total }, archived) {
     if (!total) {
       let empty = "No patients yet. Add the first patient to begin.";
-      if (query) empty = `No patients match “${query}”. Check the spelling or search by MRN.`;
-      else if (filters.has_allergies || filters.blood_group) empty = "No patients match these filters.";
+      const filtered = filters.has_allergies || filters.blood_group;
+      if (query && (filtered || archived)) empty = `No patients match “${query}” with these filters.`;
+      else if (query) empty = `No patients match “${query}”. Check the spelling or search by MRN.`;
+      else if (filtered) empty = "No patients match these filters.";
       else if (archived) empty = "No archived patients.";
       results.replaceChildren(h("p", { class: "empty" }, empty));
       return;
