@@ -1,14 +1,6 @@
 import { api } from "../api.js";
 import { field, form, formatDate, formatTime, h, message } from "../dom.js";
-
-const ACTIONS = {
-  create: "Created the record",
-  view: "Viewed the profile",
-  view_notes: "Viewed the visit notes",
-  update: "Updated the profile",
-  add_note: "Added a visit note",
-  archive: "Archived the record",
-};
+import { ACTIONS } from "./activity.js";
 
 export async function patientView(container, { id, user, notice, go, isCurrent }) {
   document.title = "Patient - Patient Profiles";

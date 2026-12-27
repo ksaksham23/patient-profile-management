@@ -11,7 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from .config import ALLOWED_ORIGINS
 from .database import engine
-from .routers import accounts, patients
+from .routers import accounts, patients, stats
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("patients.api")
@@ -19,6 +19,7 @@ log = logging.getLogger("patients.api")
 app = FastAPI(title="Patient Profile Management API", version="1.0.0")
 app.include_router(accounts.router)
 app.include_router(patients.router)
+app.include_router(stats.router)
 
 
 @app.middleware("http")

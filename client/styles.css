@@ -90,6 +90,14 @@ th { font-size: .875rem; color: var(--muted); }
 td a { font-weight: 600; }
 tbody tr:hover { background: #f0f5f7; }
 .allergy { color: var(--danger); font-weight: 600; }
+.summary { display: grid; gap: .75rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem; margin: 0; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .75rem 1rem; }
+.tile dd { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.filters, .chip-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filters { column-gap: 1.5rem; }
+.chip { min-height: 2.25rem; padding: 0 .8rem; border-radius: 999px; font-weight: 500; }
+.chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
 .pager { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; color: var(--muted); }
 
 .allergy-banner { padding: .9rem 1rem; background: var(--danger-tint); border: 1px solid var(--danger); border-radius: 6px; color: var(--danger); font-size: 1.1rem; overflow-wrap: anywhere; }

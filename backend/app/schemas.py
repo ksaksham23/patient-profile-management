@@ -43,6 +43,7 @@ def text(max_length: int):
 BlankIsNone = BeforeValidator(blank_to_none)
 Email = Annotated[EmailStr, AfterValidator(str.lower)]
 Role = Literal["admin", "clinician"]
+BloodGroup = Literal["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
 
 
 class LoginIn(BaseModel):
@@ -85,9 +86,7 @@ class PatientIn(BaseModel):
     date_of_birth: Annotated[date, AfterValidator(check_birth_date)]
     gender: Annotated[Literal["female", "male", "other"] | None, BlankIsNone] = None
     phone: Annotated[text(30) | None, BlankIsNone] = None
-    blood_group: Annotated[
-        Literal["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] | None, BlankIsNone
-    ] = None
+    blood_group: Annotated[BloodGroup | None, BlankIsNone] = None
     allergies: Annotated[text(500) | None, BlankIsNone] = None
     emergency_contact: Annotated[text(200) | None, BlankIsNone] = None
 
@@ -135,3 +134,21 @@ class AuditOut(BaseModel):
     user_name: str
     action: str
     created_at: datetime
+
+
+class ActivityOut(BaseModel):
+    """One audit event for the dashboard: no patient name and no clinical text."""
+
+    user_name: str
+    action: str
+    mrn: str
+    created_at: datetime
+
+
+class StatsOut(BaseModel):
+    active_patients: int
+    archived_patients: int
+    visit_notes: int
+    blood_groups: dict[str, int]
+    activity_last_7_days: dict[str, int]
+    recent_activity: list[ActivityOut] | None
