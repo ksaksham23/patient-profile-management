@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+infra/build/
+*.pem
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.db
+.DS_Store
+graphify-out/

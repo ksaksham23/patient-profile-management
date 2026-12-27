@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- patient-profile-system/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: patient-profile-system
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 44 items
+
+tests/test_accounts.py::test_login_returns_working_token PASSED          [  2%]
+tests/test_accounts.py::test_wrong_email_and_wrong_password_look_the_same PASSED [  4%]
+tests/test_accounts.py::test_validation_error_does_not_echo_password PASSED [  6%]
+tests/test_accounts.py::test_every_private_route_needs_a_token[GET-/patients] PASSED [  9%]
+tests/test_accounts.py::test_every_private_route_needs_a_token[POST-/patients] PASSED [ 11%]
+tests/test_accounts.py::test_every_private_route_needs_a_token[GET-/patients/1] PASSED [ 13%]
+tests/test_accounts.py::test_every_private_route_needs_a_token[PUT-/patients/1] PASSED [ 15%]
+tests/test_accounts.py::test_every_private_route_needs_a_token[DELETE-/patients/1] PASSED [ 18%]
+tests/test_accounts.py::test_every_private_route_needs_a_token[GET-/patients/1/notes] PASSED [ 20%]
+tests/test_accounts.py::test_every_private_route_needs_a_token[POST-/patients/1/notes] PASSED [ 22%]
+tests/test_accounts.py::test_every_private_route_needs_a_token[GET-/patients/1/audit] PASSED [ 25%]
+tests/test_accounts.py::test_every_private_route_needs_a_token[POST-/users] PASSED [ 27%]
+tests/test_accounts.py::test_bad_tokens_are_refused PASSED               [ 29%]
+tests/test_accounts.py::test_admin_creates_account_with_hashed_password PASSED [ 31%]
+tests/test_accounts.py::test_clinician_cannot_create_account PASSED      [ 34%]
+tests/test_accounts.py::test_duplicate_email_is_refused PASSED           [ 36%]
+tests/test_accounts.py::test_invalid_account_is_refused[change0] PASSED  [ 38%]
+tests/test_accounts.py::test_invalid_account_is_refused[change1] PASSED  [ 40%]
+tests/test_patients.py::test_create_read_and_update PASSED               [ 43%]
+tests/test_patients.py::test_duplicate_mrn_is_refused_ignoring_case PASSED [ 45%]
+tests/test_patients.py::test_update_cannot_take_another_mrn PASSED       [ 47%]
+tests/test_patients.py::test_invalid_patient_names_the_field[date_of_birth-2026-12-27] PASSED [ 50%]
+tests/test_patients.py::test_invalid_patient_names_the_field[full_name-   ] PASSED [ 52%]
+tests/test_patients.py::test_invalid_patient_names_the_field[full_name-bad\x00name] PASSED [ 54%]
+tests/test_patients.py::test_invalid_patient_names_the_field[mrn-] PASSED [ 56%]
+tests/test_patients.py::test_invalid_patient_names_the_field[mrn-None] PASSED [ 59%]
+tests/test_patients.py::test_invalid_patient_names_the_field[blood_group-Z+] PASSED [ 61%]
+tests/test_patients.py::test_update_refuses_invalid_data PASSED          [ 63%]
+tests/test_patients.py::test_blank_optional_fields_become_null PASSED    [ 65%]
+tests/test_patients.py::test_unknown_patient_is_404 PASSED               [ 68%]
+tests/test_patients.py::test_oversized_id_is_not_a_server_error PASSED   [ 70%]
+tests/test_patients.py::test_search_and_pagination PASSED                [ 72%]
+tests/test_patients.py::test_notes_are_ordered_and_server_stamped PASSED [ 75%]
+tests/test_patients.py::test_blank_note_is_refused PASSED                [ 77%]
+tests/test_patients.py::test_notes_cannot_be_changed PASSED              [ 79%]
+tests/test_patients.py::test_clinician_cannot_archive PASSED             [ 81%]
+tests/test_patients.py::test_archive_hides_patient_but_keeps_notes PASSED [ 84%]
+tests/test_patients.py::test_audit_trail PASSED                          [ 86%]
+tests/test_patients.py::test_failed_change_leaves_no_audit_row PASSED    [ 88%]
+tests/test_service.py::test_health PASSED                                [ 90%]
+tests/test_service.py::test_health_reports_database_outage PASSED        [ 93%]
+tests/test_service.py::test_cors_allows_only_the_client PASSED           [ 95%]
+tests/test_service.py::test_log_matches_response_without_patient_name PASSED [ 97%]
+tests/test_service.py::test_seed_can_run_twice PASSED                    [100%]
+
+============================== 44 passed in 1.53s ==============================

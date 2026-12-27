@@ -1,0 +1,11 @@
+Live response times, 26 December 2026, Nepal to eu-west-2, one user, new connection per request
+
+Client side, 25 requests each (infra/live_check.py)
+GET /health            median 1473 ms   p95 2232 ms   max 2913 ms
+GET /patients?q=amelia median 1237 ms   p95 2153 ms   max 2974 ms
+
+Server side, from the service log for the same evening, all requests to each path
+GET /health            32 requests   30 at or below 53 ms   max 81 ms
+GET /patients          31 requests   30 at or below 23 ms   max 28 ms
+
+Local connection at the time: average ping to 1.1.1.1 was 443 ms (5 pings)
